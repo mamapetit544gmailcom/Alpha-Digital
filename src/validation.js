@@ -9,21 +9,14 @@ const CONTROL_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
 const clean = (value) => (typeof value === "string" ? value.replace(CONTROL_CHARS, "").trim() : "");
 
 export function validateContact(body) {
-  const input = body && typeof body === "object" ? body : {};
   const data = {
-    name: clean(input.name).replace(/\s+/g, " "),
-    email: clean(input.email),
-    need: clean(input.need),
-    message: clean(input.message),
+    name: clean(body.name).replace(/\s+/g, " "),
+    email: clean(body.email),
+    need: clean(body.need),
+    message: clean(body.message),
   };
 
-  const errors = {};
-  if (!data.name) errors.name = "Please enter your name.";
-  else if (data.name.length > 100) errors.name = "Please use 100 characters or fewer.";
-
-  if (data.email.length > 254 || !EMAIL.test(data.email)) {
-    errors.email = "Please enter a valid email address.";
-  }
+  const errors = { ...checkName(data.name), ...checkEmail(data.email) };
 
   if (!NEEDS.includes(data.need)) errors.need = "Please choose an option from the list.";
 
@@ -31,4 +24,22 @@ export function validateContact(body) {
   else if (data.message.length > 5000) errors.message = "Please use 5,000 characters or fewer.";
 
   return Object.keys(errors).length ? { errors } : { data };
+}
+
+// Inscription (avec un nom) ou connexion (sans nom).
+export function validateAccount(body) {
+  const signingUp = body.name !== undefined;
+  const name = signingUp ? clean(body.name).replace(/\s+/g, " ") : null;
+  const email = clean(body.email).toLowerCase();
+  const errors = { ...(signingUp && checkName(name)), ...checkEmail(email) };
+  return Object.keys(errors).length ? { errors } : { data: { name, email } };
+}
+
+function checkName(name) {
+  if (!name) return { name: "Please enter your name." };
+  if (name.length > 100) return { name: "Please use 100 characters or fewer." };
+}
+
+function checkEmail(email) {
+  if (email.length > 254 || !EMAIL.test(email)) return { email: "Please enter a valid email address." };
 }

@@ -1,0 +1,53 @@
+<!--
+{
+  "title": "Pricing | Alpha Digital",
+  "description": "Website packages in US dollars: Alpha Starter from $149, Alpha Business from $299 and Alpha Growth from $499. Compare what each one includes."
+}
+-->
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Clear starting prices</h1>
+      <p class="lead">Prices are in US dollars. Your quote depends on your content, and you see the full amount before we start.</p>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>Choose a package</h2>
+    {{> plans}}
+    <p class="after">Your domain name is paid separately and registered to you.</p>
+  </section>
+
+  <section class="band-white">
+    <div class="section wrap">
+      <h2>Compare the packages</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Package comparison">
+        <table>
+          <thead>
+            <tr><th scope="col">Feature</th><th scope="col">Starter</th><th scope="col">Business</th><th scope="col">Growth</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Size</th><td>One page, five sections</td><td>Up to five pages</td><td>Up to eight pages</td></tr>
+            <tr><th scope="row">Contact form</th><td>Simple form</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">SEO</th><td>Essential</td><td>Essential</td><td>Deeper work</td></tr>
+            <tr><th scope="row">Structured data</th><td>No</td><td>No</td><td>Yes</td></tr>
+            <tr><th scope="row">Blog or news</th><td>No</td><td>No</td><td>Simple blog</td></tr>
+            <tr><th scope="row">Visitor analytics</th><td>No</td><td>No</td><td>Basic</td></tr>
+            <tr><th scope="row">Rounds of changes</th><td>Two</td><td>Two</td><td>Three</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap two-columns">
+    <h2>How payment works</h2>
+    <dl class="promises">
+      <div><dt>50% to start</dt><dd>We begin once you accept the quote and pay the deposit.</dd></div>
+      <div><dt>50% before final delivery</dt><dd>You review the site first, then pay the rest, and we publish it.</dd></div>
+      <div><dt>Extra changes</dt><dd>We quote anything beyond your included rounds before doing it.</dd></div>
+    </dl>
+  </section>
+
+  {{> call-to-action}}
+</main>

@@ -25,7 +25,12 @@ export default defineConfig({
 			TURNSTILE_SECRET: bindings.secret(),
 			IP_HASH_SECRET: bindings.secret(),
 
-			// À ajouter quand le domaine sera configuré, pour activer les emails :
+			// À activer quand le domaine sera vérifié chez Resend (codes de connexion des clients).
+			// Sans ces deux lignes, l'inscription et la connexion restent fermées en ligne.
+			// RESEND_API_KEY: bindings.secret(),
+			// EMAIL_FROM: bindings.text("Alpha Digital <hello@ton-domaine>"),
+
+			// À activer quand le domaine sera configuré chez Cloudflare (alertes à l'équipe) :
 			// EMAIL: bindings.sendEmail(),
 			// NOTIFY_FROM: bindings.text("website@ton-domaine"),
 			// NOTIFY_TO: bindings.text("adresse-verifiee"),

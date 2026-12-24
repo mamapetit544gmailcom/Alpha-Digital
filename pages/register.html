@@ -1,0 +1,39 @@
+<!--
+{ "title": "Create an account | Alpha Digital", "description": "Create an Alpha Digital account to follow the requests you send us.", "scripts": ["auth"], "index": false }
+-->
+<main class="auth" id="main">
+  <div class="auth-card">
+    <h1>Create your account</h1>
+
+    <form class="form-plain" id="email-form" novalidate>
+      <p>Your account shows the requests you sent us. We'll confirm your email with a code.</p>
+      <div class="field">
+        <label for="a-name">Name</label>
+        <input id="a-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="e-name">
+        <p class="field-error" id="e-name"></p>
+      </div>
+      <div class="field">
+        <label for="a-email">Email</label>
+        <input id="a-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="e-email">
+        <p class="field-error" id="e-email"></p>
+      </div>
+      <div id="turnstile"></div>
+      <noscript><p class="form-status is-error">This page needs JavaScript.</p></noscript>
+      <button class="button" type="submit">Create my account</button>
+      <p class="form-note">By continuing, you accept our <a href="/terms">terms</a>. See our <a href="/privacy">privacy page</a>. Already registered? <a href="/login">Log in</a>.</p>
+    </form>
+
+    <form class="form-plain" id="code-form" novalidate hidden>
+      <p id="code-intro"></p>
+      <div class="field">
+        <label for="a-code">Six-digit code</label>
+        <input class="code-input" id="a-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required aria-describedby="e-code">
+        <p class="field-error" id="e-code"></p>
+      </div>
+      <button class="button" type="submit">Continue</button>
+      <button class="text-button" type="button" id="restart">Use another email or get a new code</button>
+    </form>
+
+    <p class="form-status" id="form-status" role="status" hidden></p>
+  </div>
+</main>

@@ -1,5 +1,5 @@
 // Démarre le vrai serveur dans le moteur de Cloudflare, avec une base vide.
-// Seul Turnstile est imité : "human" est accepté, tout le reste est refusé.
+// Seuls Resend et Turnstile sont imités : "human" est accepté, tout le reste est refusé.
 import { readFileSync, readdirSync } from "node:fs";
 import { Miniflare, Response, convertV4MiniflareOptions } from "miniflare";
 
@@ -7,11 +7,12 @@ export const SITE = "https://site.test";
 
 export async function startServer(vars = {}) {
   const verifications = [];
+  const emails = [];
   const mf = new Miniflare(convertV4MiniflareOptions({
     scriptPath: "src/index.js",
-    modules: ["index", "json", "contact", "validation", "turnstile", "rate-limit", "email"].map((name) => ({
+    modules: ["index.js", ...readdirSync("src").filter((name) => name !== "index.js")].map((name) => ({
       type: "ESModule",
-      path: `src/${name}.js`,
+      path: `src/${name}`,
     })),
     modulesRoot: "src",
     compatibilityDate: "2026-12-01",
@@ -24,6 +25,10 @@ export async function startServer(vars = {}) {
       ...vars,
     },
     async outboundService(request) {
+      if (request.url === "https://api.resend.com/emails") {
+        emails.push(await request.json());
+        return Response.json({ id: "test" });
+      }
       if (request.url !== "https://challenges.cloudflare.com/turnstile/v0/siteverify") {
         return new Response("Appel inattendu", { status: 500 });
       }
@@ -32,7 +37,8 @@ export async function startServer(vars = {}) {
       const answers = {
         human: { success: true, action: "contact", hostname: "site.test" },
         "other-site": { success: true, action: "contact", hostname: "evil.test" },
-        "other-action": { success: true, action: "login", hostname: "site.test" },
+        "human-account": { success: true, action: "account", hostname: "site.test" },
+        "other-action": { success: true, action: "account", hostname: "site.test" },
       };
       if (sent.response === "outage") return new Response("panne", { status: 503 });
       return Response.json(answers[sent.response] ?? { success: false });
@@ -45,15 +51,16 @@ export async function startServer(vars = {}) {
     for (const statement of sql.split(";")) if (statement.trim()) await db.prepare(statement).run();
   }
 
-  const send = (body, { ip = "203.0.113.1", url = SITE, headers = {} } = {}) =>
-    mf.dispatchFetch(`${url}/api/contact`, {
+  const post = (path, body, { ip = "203.0.113.1", url = SITE, headers = {} } = {}) =>
+    mf.dispatchFetch(`${url}${path}`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "CF-Connecting-IP": ip, ...headers },
       body: typeof body === "string" ? body : JSON.stringify(body),
     });
+  const send = (body, options) => post("/api/contact", body, options);
   const saved = async () => (await db.prepare("SELECT * FROM contact_requests ORDER BY id").all()).results;
 
-  return { mf, db, send, saved, verifications };
+  return { mf, db, post, send, saved, verifications, emails };
 }
 
 export const valid = {

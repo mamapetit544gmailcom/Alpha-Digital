@@ -1,0 +1,59 @@
+<!--
+{
+  "title": "Contact | Alpha Digital",
+  "description": "Tell Alpha Digital about your website project by form or WhatsApp. A few lines are enough, and the quote is free.",
+  "scripts": ["contact"]
+}
+-->
+<main id="main">
+  <section class="band-dark">
+    <div class="section wrap two-columns">
+      <div class="contact-text">
+        <h1>Tell us about your project</h1>
+        <p>A few lines are enough. The quote is free.</p>
+        <a class="button button-light" href="{{whatsappLink}}">{{whatsappIcon}} Message us on WhatsApp</a>
+        <p class="small">{{whatsappLabel}}</p>
+        <h2>What helps us answer</h2>
+        <ul>
+          <li>What your business does</li>
+          <li>What you want visitors to do</li>
+          <li>A site you like, if you have one in mind</li>
+        </ul>
+      </div>
+
+      <form class="form" id="contact-form" method="post" action="/api/contact" novalidate>
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="e-name">
+          <p class="field-error" id="e-name"></p>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="e-email">
+          <p class="field-error" id="e-email"></p>
+        </div>
+        <div class="field">
+          <label for="f-need">What do you need?</label>
+          <!-- Ces choix doivent rester identiques à NEEDS dans src/validation.js. -->
+          <select id="f-need" name="need" aria-describedby="e-need">
+            <option>Alpha Starter</option>
+            <option>Alpha Business</option>
+            <option>Alpha Growth</option>
+            <option>I'm not sure yet</option>
+          </select>
+          <p class="field-error" id="e-need"></p>
+        </div>
+        <div class="field">
+          <label for="f-message">Your project</label>
+          <textarea id="f-message" name="message" rows="4" minlength="10" maxlength="5000" required aria-describedby="e-message"></textarea>
+          <p class="field-error" id="e-message"></p>
+        </div>
+        <div id="turnstile"></div>
+        <noscript><p class="form-status is-error">This form needs JavaScript. Please contact us on WhatsApp instead.</p></noscript>
+        <button class="button" type="submit">Ask for my quote</button>
+        <p class="form-status" id="form-status" role="status" tabindex="-1" hidden></p>
+        <p class="form-note">We use these details to answer your request. See our <a href="/privacy">privacy page</a>.</p>
+      </form>
+    </div>
+  </section>
+</main>

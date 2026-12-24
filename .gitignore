@@ -13,3 +13,8 @@ CLAUDE.local.md
 .claude/
 maquette-*.txt
 notes-internes/
+
+# Fichiers assemblés par "npm run build" : modifie pages/, parts/ ou site.json
+public/*.html
+public/robots.txt
+public/sitemap.xml

@@ -19,3 +19,25 @@ export async function notifyTeam(env, id, data) {
     console.error(`Email non envoyé pour la demande ${id}`, error);
   }
 }
+
+// Le service Resend envoie les emails aux clients. Il demande un domaine vérifié.
+export const canEmailClients = (env) => Boolean(env.RESEND_API_KEY && env.EMAIL_FROM);
+
+export async function sendLoginCode(env, email, code) {
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: env.EMAIL_FROM,
+        to: [email],
+        subject: "Your Alpha Digital code",
+        text: `Your code is ${code}\n\nIt works for 10 minutes. We will never ask you for this code.\nIf you didn't request it, you can ignore this email.`,
+      }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!response.ok) throw new Error(`Resend a répondu ${response.status}`);
+  } catch (error) {
+    console.error("Code de connexion non envoyé", error);
+  }
+}

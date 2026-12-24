@@ -14,3 +14,8 @@ document.addEventListener("keydown", (event) => {
     button.focus();
   }
 });
+
+// Montre "My account" ou "Log in" selon la dernière visite. Le serveur, lui, vérifie toujours la session.
+const signedIn = localStorage.getItem("signed-in") === "1";
+for (const link of document.querySelectorAll("[data-signed-in]")) link.hidden = !signedIn;
+for (const link of document.querySelectorAll("[data-signed-out]")) link.hidden = signedIn;

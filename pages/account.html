@@ -1,0 +1,19 @@
+<!--
+{ "title": "My account | Alpha Digital", "description": "Your Alpha Digital account and the requests you sent us.", "scripts": ["account"], "index": false }
+-->
+<main class="section wrap account" id="main">
+  <p id="account-status" role="status">Loading your account...</p>
+  <div id="account" hidden>
+    <div class="account-head">
+      <div>
+        <h1 id="account-title">My account</h1>
+        <p id="account-email"></p>
+      </div>
+      <button class="button button-outline" type="button" id="logout">Log out</button>
+    </div>
+    <h2>Your requests</h2>
+    <ul class="requests" id="requests"></ul>
+    <p id="no-requests" hidden>You haven't sent a request from this email address yet.</p>
+    <p class="actions"><a class="button" href="/contact">Send a new request</a></p>
+  </div>
+</main>

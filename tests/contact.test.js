@@ -69,7 +69,7 @@ test("la sixième demande en une heure est refusée, sans bloquer les autres vis
   assert.equal((await server.send(valid, { ip: "203.0.113.2" })).status, 201);
 
   // Une heure plus tard, le premier visiteur peut écrire de nouveau.
-  await server.db.prepare("UPDATE contact_attempts SET created_at = created_at - 3601").run();
+  await server.db.prepare("UPDATE recent_attempts SET created_at = created_at - 3601").run();
   assert.equal((await server.send(valid)).status, 201);
 });
 
@@ -82,7 +82,7 @@ test("dix envois simultanés ne dépassent pas la limite", async () => {
 test("l'adresse IP n'est jamais enregistrée en clair", async () => {
   await server.send(valid);
   assert.equal(server.verifications[0].remoteip, "203.0.113.1", "l'adresse du test arrive bien au serveur");
-  const attempts = (await server.db.prepare("SELECT * FROM contact_attempts").all()).results;
+  const attempts = (await server.db.prepare("SELECT * FROM recent_attempts").all()).results;
   assert.match(attempts[0].sender_hash, /^[0-9a-f]{64}$/);
   assert.ok(!JSON.stringify([attempts, await server.saved()]).includes("203.0.113.1"));
 });

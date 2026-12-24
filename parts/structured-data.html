@@ -1,0 +1,76 @@
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "{{url}}/#organization",
+        "name": "Alpha Digital",
+        "url": "{{url}}/",
+        "logo": "{{url}}/img/logo.webp",
+        "slogan": "Build Your Digital Future",
+        "description": "Web agency that designs and builds landing pages and business websites.",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Alpha Team"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "{{url}}/#website",
+        "name": "Alpha Digital",
+        "url": "{{url}}/",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "{{url}}/#organization"
+        }
+      },
+      {
+        "@type": "Service",
+        "serviceType": "Website design and development",
+        "provider": {
+          "@id": "{{url}}/#organization"
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Website packages",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "name": "Alpha Starter",
+              "description": "One page to get you online",
+              "url": "{{url}}/pricing",
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "priceCurrency": "USD",
+                "minPrice": 149
+              }
+            },
+            {
+              "@type": "Offer",
+              "name": "Alpha Business",
+              "description": "A full site for your business",
+              "url": "{{url}}/pricing",
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "priceCurrency": "USD",
+                "minPrice": 299
+              }
+            },
+            {
+              "@type": "Offer",
+              "name": "Alpha Growth",
+              "description": "More pages, more ways to be found",
+              "url": "{{url}}/pricing",
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "priceCurrency": "USD",
+                "minPrice": 499
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+</script>

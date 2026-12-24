@@ -1,20 +1,21 @@
-// Limite les envois répétés : 5 demandes par heure et par connexion.
-export const MAX_PER_WINDOW = 5;
+// Limite les répétitions sur une heure (formulaire, codes de connexion).
+import { fingerprint } from "./crypto.js";
+
 const WINDOW_SECONDS = 3600;
 
-export async function allowSubmission(env, ip) {
+// "who" décrit l'action et son auteur, par exemple "contact:203.0.113.1". Seule son empreinte est gardée.
+export async function allow(env, who, maxPerHour) {
   const now = Math.floor(Date.now() / 1000);
-  const since = now - WINDOW_SECONDS;
-  const sender = await fingerprint(networkOf(ip), env.IP_HASH_SECRET);
+  const sender = await fingerprint(who, env);
 
   // Efface les traces de plus d'une heure, puis ajoute celle-ci seulement si la limite n'est pas atteinte.
   const [, insert] = await env.DB.batch([
-    env.DB.prepare("DELETE FROM contact_attempts WHERE created_at <= ?").bind(since),
+    env.DB.prepare("DELETE FROM recent_attempts WHERE created_at <= ?").bind(now - WINDOW_SECONDS),
     env.DB.prepare(
-      `INSERT INTO contact_attempts (sender_hash, created_at)
+      `INSERT INTO recent_attempts (sender_hash, created_at)
        SELECT ?1, ?2
-       WHERE (SELECT COUNT(*) FROM contact_attempts WHERE sender_hash = ?1) < ?3`,
-    ).bind(sender, now, MAX_PER_WINDOW),
+       WHERE (SELECT COUNT(*) FROM recent_attempts WHERE sender_hash = ?1) < ?3`,
+    ).bind(sender, now, maxPerHour),
   ]);
   return insert.meta.changes > 0;
 }
@@ -30,13 +31,4 @@ export function networkOf(ip) {
     .slice(0, 4)
     .map((part) => part.replace(/^0+(?=.)/, ""))
     .join(":");
-}
-
-// Transforme l'adresse en empreinte. Sans le secret, on ne peut pas retrouver l'adresse.
-async function fingerprint(text, secret) {
-  const encoder = new TextEncoder();
-  const algorithm = { name: "HMAC", hash: "SHA-256" };
-  const key = await crypto.subtle.importKey("raw", encoder.encode(secret), algorithm, false, ["sign"]);
-  const signature = await crypto.subtle.sign("HMAC", key, encoder.encode(text));
-  return Array.from(new Uint8Array(signature), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }

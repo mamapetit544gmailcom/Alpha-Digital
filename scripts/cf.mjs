@@ -5,6 +5,6 @@ import { fileURLToPath } from "node:url";
 
 const folder = new URL("../node_modules/cf/", import.meta.url);
 const { bin } = JSON.parse(readFileSync(new URL("package.json", folder), "utf8"));
-const program = fileURLToPath(new URL(bin.cf, folder));
+export const cfProgram = fileURLToPath(new URL(bin.cf, folder));
 
-export const cf = (args, options) => execFileSync(process.execPath, [program, ...args], options);
+export const cf = (args, options) => execFileSync(process.execPath, [cfProgram, ...args], options);

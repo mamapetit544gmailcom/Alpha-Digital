@@ -51,6 +51,6 @@ test("deux adresses IPv6 du même réseau comptent ensemble", () => {
 });
 
 test("les choix du formulaire sont identiques à ceux du serveur", () => {
-  const html = readFileSync("public/index.html", "utf8");
+  const html = readFileSync("public/contact.html", "utf8");
   assert.deepEqual([...html.matchAll(/<option>(.*?)<\/option>/g)].map((match) => match[1]), NEEDS);
 });

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
+import { icons } from "../scripts/icons.mjs";
 
 const pages = Object.fromEntries(
   readdirSync("public")
@@ -22,7 +23,7 @@ test("chaque page a un titre, une description et un seul h1", () => {
 test("tous les liens et fichiers internes existent", () => {
   for (const [name, html] of Object.entries(pages)) {
     for (const [, link] of html.matchAll(/(?:href|src)="([/#][^"]*)"/g)) {
-      const [path, anchor] = link.split("#");
+      const [path, anchor] = link.replace(/\?.*/, "").split("#");
       const page = path === "" ? name : path === "/" ? "index.html" : `${path.slice(1)}.html`;
       if (pages[page] === undefined) assert.ok(existsSync(`public${path}`), `${name}: ${link}`);
       else if (anchor) assert.ok(pages[page].includes(`id="${anchor}"`), `${name}: ${link}`);
@@ -44,4 +45,19 @@ test("les données structurées sont lisibles et leurs prix sont ceux de la page
   const service = data["@graph"].find((item) => item["@type"] === "Service");
   const prices = service.hasOfferCatalog.itemListElement.map((offer) => `$${offer.priceSpecification.minPrice}`);
   assert.deepEqual(prices, [...html.matchAll(/From <strong>(.*?)<\/strong>/g)].map((match) => match[1]));
+});
+
+test("chaque page a le menu, les quatre réseaux et le copyright, sans variable oubliée", () => {
+  for (const [name, html] of Object.entries(pages)) {
+    assert.ok(html.includes("© 2026 Alpha Digital. All rights reserved."), name);
+    assert.ok(html.includes('href="/register"') && html.includes('href="/login"'), name);
+    for (const path of Object.values(icons)) assert.ok(html.includes(path), name);
+    assert.ok(!html.includes("{{"), name);
+  }
+});
+
+test("les pages de compte ne sont pas proposées aux moteurs de recherche", () => {
+  for (const name of ["login.html", "register.html", "account.html", "404.html"]) {
+    assert.ok(pages[name].includes('content="noindex"'), name);
+  }
 });
