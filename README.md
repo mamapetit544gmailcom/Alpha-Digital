@@ -22,7 +22,7 @@ Ouvre ensuite l'adresse affichée dans le terminal. `Ctrl + C` arrête le site.
 | `npm run check-release` | Liste ce qui manque avant la mise en ligne |
 | `npm run set-url -- https://exemple.com` | Change l'adresse du site partout |
 
-Pour tester sur ton téléphone : lance `npm run dev:phone`, trouve l'adresse de l'ordinateur avec `hostname -I`, puis ouvre `http://ADRESSE:PORT` sur le téléphone. Le port est affiché dans le terminal. Fais-le seulement sur un Wi-Fi de confiance.
+Pour tester sur ton téléphone : lance `npm run dev:phone`, trouve l'adresse de l'ordinateur avec `hostname -I` (Linux) ou `ipconfig` (Windows, ligne « Adresse IPv4 »), puis ouvre `http://ADRESSE:PORT` sur le téléphone. Le port est affiché dans le terminal. Fais-le seulement sur un Wi-Fi de confiance.
 
 ## Les fichiers
 
