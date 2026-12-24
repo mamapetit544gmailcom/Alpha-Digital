@@ -1,0 +1,26 @@
+{
+  "name": "alpha-digital",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "config": {
+    "database_id": "3f0c1b52-6d0e-4c57-9a41-7b1d2e8c5a90"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "cf dev",
+    "dev:phone": "cf dev -- --ip 0.0.0.0",
+    "test": "node --test tests/*.test.js",
+    "requests": "node scripts/list-requests.mjs",
+    "set-url": "node scripts/set-url.mjs",
+    "check-release": "node scripts/check-release.mjs"
+  },
+  "devDependencies": {
+    "cf": "1.4.0",
+    "miniflare": "5.20261217.1",
+    "wrangler": "4.177.0"
+  }
+}

@@ -1,0 +1,15 @@
+node_modules/
+.cloudflare/
+.wrangler/
+
+# Secrets : ne jamais les envoyer sur GitHub
+.dev.vars*
+!.dev.vars.example
+.env*
+
+# Notes internes : elles restent hors du dépôt public
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+maquette-*.txt
+notes-internes/

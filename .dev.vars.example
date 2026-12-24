@@ -1,0 +1,6 @@
+# Valeurs de TEST pour ton ordinateur. "npm run setup" copie ce fichier vers .dev.vars.
+# Ces deux clés Turnstile sont publiques : Cloudflare les fournit pour les essais, elles acceptent toujours.
+# Ne mets jamais de vraie clé dans ce fichier-ci.
+TURNSTILE_SITE_KEY="1x00000000000000000000AA"
+TURNSTILE_SECRET="1x0000000000000000000000000000000AA"
+IP_HASH_SECRET="valeur-locale-sans-importance"
